@@ -66,6 +66,7 @@ img { max-width: 100%; height: auto; display: block; }
 .top-banner {
     position: fixed;
     top: 0;
+    top: env(safe-area-inset-top, 0px);
     left: 0;
     right: 0;
     height: 40px;
@@ -74,6 +75,8 @@ img { max-width: 100%; height: auto; display: block; }
     z-index: 1001;
     display: flex;
     align-items: center;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
 }
 
 .banner-track {
@@ -162,17 +165,19 @@ img { max-width: 100%; height: auto; display: block; }
 .navbar {
     position: fixed;
     top: 40px;
+    top: calc(40px + env(safe-area-inset-top, 0px));
     left: 0;
     right: 0;
     z-index: 1000;
     padding: 20px 0;
-    transition: all 0.3s;
+    transition: background 0.3s, border 0.3s;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
 }
 
 .navbar.scrolled {
     background: var(--black);
     border-bottom: 3px solid var(--red);
-    top: 40px;
 }
 
 .nav-container {
@@ -843,32 +848,98 @@ img { max-width: 100%; height: auto; display: block; }
     animation: splatBlob 4s ease-out 1.6s infinite;
 }
 
-/* Green SPLAT */
-.paint-splat {
+/* Paintball Logo Wrapper */
+.paintball-logo-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1rem;
+    overflow: visible;
+}
+
+/* Green SPLAT - center top left */
+.paintball-logo-wrapper .paint-splat.green {
     position: absolute;
     width: 50px;
     height: 42px;
     background: #4CAF50;
     border-radius: 55% 45% 60% 40% / 48% 52% 48% 52%;
-    top: 40%;
-    left: 45%;
+    top: 15%;
+    left: 30%;
+    right: auto;
+    bottom: auto;
     opacity: 0;
+    z-index: 1;
+    pointer-events: none;
     box-shadow:
-        /* Blob extensions */
         28px -12px 0 6px #4CAF50,
         -22px 18px 0 7px #4CAF50,
         -15px -18px 0 4px #4CAF50,
-        /* Random drops */
         48px 8px 0 2px #4CAF50,
         -42px -10px 0 3px #4CAF50,
         35px -28px 0 1px #4CAF50,
         -38px 25px 0 2px #4CAF50,
-        /* Tiny specks */
         58px -5px 0 0px #4CAF50,
         -52px 5px 0 1px #4CAF50,
         20px 35px 0 0px #4CAF50;
-    animation: splatBlob 4s ease-out 2.8s infinite;
+    animation: splatBlob 4s ease-out 0.3s infinite;
+}
+
+/* Yellow SPLAT - center top */
+.paintball-logo-wrapper .paint-splat.yellow {
+    position: absolute;
+    width: 60px;
+    height: 50px;
+    background: #FFEB3B;
+    border-radius: 45% 55% 50% 50% / 55% 45% 55% 45%;
+    top: 30%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translateX(-50%);
+    opacity: 0;
     z-index: 1;
+    pointer-events: none;
+    box-shadow:
+        35px 5px 0 8px #FFEB3B,
+        -25px 15px 0 5px #FFEB3B,
+        15px -20px 0 6px #FFEB3B,
+        55px -10px 0 2px #FFEB3B,
+        -40px -5px 0 3px #FFEB3B,
+        45px 25px 0 1px #FFEB3B,
+        -20px -25px 0 2px #FFEB3B,
+        60px 15px 0 1px #FFEB3B,
+        70px 0 0 0px #FFEB3B,
+        -50px 10px 0 0px #FFEB3B,
+        25px -35px 0 1px #FFEB3B;
+    animation: splatBlob 4s ease-out 1.6s infinite;
+}
+
+/* Blue SPLAT - center top right */
+.paintball-logo-wrapper .paint-splat.blue {
+    position: absolute;
+    width: 55px;
+    height: 45px;
+    background: #2196F3;
+    top: 25%;
+    left: auto;
+    right: 25%;
+    bottom: auto;
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: 42% 58% 37% 63% / 50% 45% 55% 50%;
+    box-shadow:
+        -30px 10px 0 7px #2196F3,
+        20px -15px 0 5px #2196F3,
+        25px 20px 0 6px #2196F3,
+        -45px -8px 0 2px #2196F3,
+        50px 5px 0 3px #2196F3,
+        -35px 30px 0 1px #2196F3,
+        40px -20px 0 2px #2196F3,
+        -55px 15px 0 0px #2196F3,
+        55px -10px 0 1px #2196F3,
+        -25px -30px 0 0px #2196F3;
+    animation: splatBlob 4s ease-out 2.8s infinite;
 }
 
 @keyframes splatBlob {
@@ -877,7 +948,7 @@ img { max-width: 100%; height: auto; display: block; }
         transform: scale(0) rotate(0deg);
     }
     8% {
-        opacity: 0.9;
+        opacity: 0.4;
         transform: scale(1.4) rotate(-5deg);
     }
     15% {
@@ -887,7 +958,7 @@ img { max-width: 100%; height: auto; display: block; }
         transform: scale(1.05) rotate(0deg);
     }
     65% {
-        opacity: 0.9;
+        opacity: 0.4;
         transform: scale(1) rotate(0deg);
     }
     100% {
@@ -920,7 +991,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 .features-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 0;
 }
 
@@ -978,6 +1049,14 @@ img { max-width: 100%; height: auto; display: block; }
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 30px;
+}
+
+/* 4 columns for Go-Kart packages */
+#kart .packages-grid,
+.section-kart .packages-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 50px;
 }
 
 .package-card {
@@ -1722,6 +1801,13 @@ img { max-width: 100%; height: auto; display: block; }
     }
 }
 
+@media (max-width: 1100px) {
+    #kart .packages-grid,
+    .section-kart .packages-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 992px) {
     .top-banner {
         display: none;
@@ -1729,6 +1815,7 @@ img { max-width: 100%; height: auto; display: block; }
 
     .navbar {
         top: 0;
+        top: env(safe-area-inset-top, 0px);
         padding: 15px 0;
     }
 
