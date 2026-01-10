@@ -1051,6 +1051,27 @@ img { max-width: 100%; height: auto; display: block; }
     gap: 30px;
 }
 
+.packages-extra {
+    margin: 50px 0;
+    font-size: 0.85rem;
+    color: var(--gray-400);
+    letter-spacing: 1px;
+}
+
+.paintball-disclaimer {
+    margin-top: 60px;
+    padding: 25px;
+    border: 1px solid var(--gray-700);
+    background: var(--gray-900);
+}
+
+.paintball-disclaimer p {
+    font-size: 0.85rem;
+    color: var(--gray-400);
+    line-height: 1.6;
+    margin: 0;
+}
+
 /* 4 columns for Go-Kart packages */
 #kart .packages-grid,
 .section-kart .packages-grid {
@@ -1260,6 +1281,19 @@ img { max-width: 100%; height: auto; display: block; }
 .hours-note {
     font-size: 0.8rem;
     color: var(--gray-400);
+}
+
+.hours-period {
+    opacity: 0.5;
+    transition: all 0.3s ease;
+}
+
+.hours-period.active {
+    opacity: 1;
+    color: var(--racing-green);
+    font-weight: 600;
+    padding-left: 10px;
+    border-left: 3px solid var(--racing-green);
 }
 
 /* ===== Reviews Section ===== */
@@ -1688,9 +1722,15 @@ img { max-width: 100%; height: auto; display: block; }
     gap: 60px;
 }
 
+.footer-logos {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
 .footer-logo {
     max-width: 150px;
-    margin-bottom: 20px;
 }
 
 .footer-brand p {

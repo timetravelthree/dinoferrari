@@ -384,9 +384,44 @@ function animateHeroCounters() {
     });
 }
 
+// ===== Opening Hours Detection =====
+function highlightCurrentPeriod() {
+    const now = new Date();
+    const month = now.getMonth(); // 0-11
+    const day = now.getDate();
+
+    let currentPeriod;
+
+    // Giugno (5) e Luglio (6)
+    if (month === 5 || month === 6) {
+        currentPeriod = 'june-july';
+    }
+    // Agosto (7) e primi 15 giorni di Settembre (8)
+    else if (month === 7 || (month === 8 && day <= 15)) {
+        currentPeriod = 'august';
+    }
+    // Resto dell'anno: su prenotazione
+    else {
+        currentPeriod = 'winter';
+    }
+
+    // Evidenzia il periodo corrente
+    document.querySelectorAll('.hours-period').forEach(el => {
+        el.classList.remove('active');
+        const period = el.dataset.period;
+
+        // Match diretto o match "summer" per giugno-luglio e agosto
+        if (period === currentPeriod ||
+            (period === 'summer' && (currentPeriod === 'june-july' || currentPeriod === 'august'))) {
+            el.classList.add('active');
+        }
+    });
+}
+
 // ===== Initialize =====
 document.addEventListener('DOMContentLoaded', () => {
     updateActiveNavLink();
+    highlightCurrentPeriod();
     // Start hero counter animation after preloader
     setTimeout(() => {
         animateHeroCounters();
